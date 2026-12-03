@@ -84,7 +84,7 @@ jobs:
           [[ ${#apks[@]} -eq 4 ]] || { echo "::error::Expected 4 APKs, found ${#apks[@]}: ${apks[*]}"; exit 1; }
           for apk in "${apks[@]}"; do
             certificates="$("$build_tools/apksigner" verify --print-certs "$apk")"
-            digest="$(sed -n 's/^Signer.* certificate SHA-256 digest: *//p' <<< "$certificates" | tr -d ' :\r' | tr 'A-F' 'a-f' | sort -u | paste -sd,)"
+            digest="$(sed -n 's/^.*Signer.*certificate SHA-256 digest: *//p' <<< "$certificates" | tr -d ' :\r' | tr 'A-F' 'a-f' | sort -u | paste -sd,)"
             [[ "${digest,,}" == "${SIGNER_SHA256,,}" ]] || { echo "::error::$apk is signed by '${digest}', expected ${SIGNER_SHA256}"; echo "$certificates"; exit 1; }
             debuggable="$("$apkanalyzer" manifest debuggable "$apk" | tr -d '[:space:]')"
             [[ "$debuggable" == false ]] || { echo "::error::$apk debuggable='${debuggable}'"; exit 1; }
