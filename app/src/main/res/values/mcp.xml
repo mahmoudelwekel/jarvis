@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="mcp_section">Connected tools (MCP)</string>
+    <string name="mcp_section_hint">Let Jarvis look things up in your own services through MCP servers (Streamable HTTP over https).</string>
+    <string name="mcp_none_yet">None yet</string>
+    <plurals name="mcp_server_count">
+        <item quantity="one">%d server</item>
+        <item quantity="other">%d servers</item>
+    </plurals>
+    <plurals name="mcp_tool_count">
+        <item quantity="one">%d tool</item>
+        <item quantity="other">%d tools</item>
+    </plurals>
+    <string name="mcp_summary">%1$s · %2$s</string>
+    <string name="mcp_manage">Manage servers</string>
+    <string name="mcp_servers_title">MCP servers</string>
+    <string name="mcp_add_server">Add server</string>
+    <string name="mcp_edit_server">Edit server</string>
+    <string name="mcp_name">Name</string>
+    <string name="mcp_url">Server URL (https://…/mcp)</string>
+    <string name="mcp_token">Bearer token (optional)</string>
+    <string name="mcp_enabled">Enabled</string>
+    <string name="mcp_confirm_writes">Ask before actions that change data</string>
+    <string name="mcp_test_pick">Test &amp; pick tools</string>
+    <string name="mcp_testing">Connecting…</string>
+    <string name="mcp_need_https">MCP servers need an https:// address</string>
+    <string name="mcp_need_name">Give the server a short name</string>
+    <string name="mcp_pick_tools">Tools Jarvis may use</string>
+    <string name="mcp_tool_read">%s · read</string>
+    <string name="mcp_tool_write">%s · changes data</string>
+    <string name="mcp_test_failed">Couldn\'t connect: %s</string>
+    <string name="mcp_too_many">Jarvis offers at most %d tools at once across all servers. Pick the ones you need.</string>
+    <string name="mcp_not_checked">Not checked yet</string>
+    <string name="mcp_error">Error: %s</string>
+    <string name="mcp_all_tools">All tools</string>
+    <string name="mcp_some_tools">%1$d of %2$d tools picked</string>
+    <string name="mcp_delete_confirm">Remove %s from Jarvis?</string>
+    <string name="mcp_empty_list">No servers yet. Add one to let Jarvis use its tools.</string>
+    <string name="mcp_enable_named">Use %s</string>
+</resources>

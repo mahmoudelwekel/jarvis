@@ -89,6 +89,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.McpServersActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.ModelEditActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

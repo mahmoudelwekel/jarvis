@@ -104,6 +104,10 @@ class SettingsFragment : Fragment() {
         runCatching {
             refreshers += AssistantSection.attach(requireContext(), settings, ui.scroll.getChildAt(0) as ViewGroup)
         }.onFailure { android.util.Log.e("Settings", "could not add the Assistant section", it) }
+        // Tools from the user's own MCP servers.
+        runCatching {
+            refreshers += McpSection.attach(requireContext(), ui.scroll.getChildAt(0) as ViewGroup)
+        }.onFailure { android.util.Log.e("Settings", "could not add the MCP section", it) }
         return ui.root
     }
 
