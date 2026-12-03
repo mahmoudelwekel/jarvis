@@ -77,11 +77,18 @@ jobs:
           SIGNER_SHA256: ${{ vars.RELEASE_SIGNER_SHA256 }}
         run: |
           build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          for apk in Jarvis-"${GITHUB_REF_NAME}"*.apk; do
+          apkanalyzer="$(command -v apkanalyzer || find "$ANDROID_HOME/cmdline-tools" -path '*/bin/apkanalyzer' | sort -V | tail -1)"
+          [[ -x "$apkanalyzer" ]] || { echo "::error::apkanalyzer not found"; exit 1; }
+          shopt -s nullglob
+          apks=(Jarvis-"${GITHUB_REF_NAME}"*.apk)
+          [[ ${#apks[@]} -eq 4 ]] || { echo "::error::Expected 4 APKs, found ${#apks[@]}: ${apks[*]}"; exit 1; }
+          for apk in "${apks[@]}"; do
             certificates="$("$build_tools/apksigner" verify --print-certs "$apk")"
-            digest="$(sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' <<< "$certificates")"
-            [[ "${digest,,}" == "${SIGNER_SHA256,,}" ]]
-            [[ "$(apkanalyzer manifest debuggable "$apk")" == false ]]
+            digest="$(sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' <<< "$certificates" | sort -u)"
+            [[ "${digest,,}" == "${SIGNER_SHA256,,}" ]] || { echo "::error::$apk is signed by '${digest}', expected ${SIGNER_SHA256}"; exit 1; }
+            debuggable="$("$apkanalyzer" manifest debuggable "$apk" | tr -d '[:space:]')"
+            [[ "$debuggable" == false ]] || { echo "::error::$apk debuggable='${debuggable}'"; exit 1; }
+            echo "$apk: signer ok, not debuggable"
           done
 
       - name: Publish release
